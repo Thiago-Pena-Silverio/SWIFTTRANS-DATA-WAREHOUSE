@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="p6lTo8yhjG5kBPRNyLXr">
+    <mxGraphModel dx="2233" dy="1007" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=24;fontStyle=1;fontColor=#18324F;" value="SwiftTrans Delivery Star Schema" vertex="1">
+          <mxGeometry height="38" width="1100" x="35" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=14;fontColor=#52677F;" value="Grain: one row per unique delivery ID  |  Reporting date: scheduled arrival date" vertex="1">
+          <mxGeometry height="28" width="1100" x="35" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="date" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=12;fillColor=#EEF4FA;strokeColor=#527A9F;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#24384D;" value="&lt;b&gt;dim_date&lt;/b&gt;&lt;hr&gt;PK date_key&lt;br&gt;date_value (scheduled arrival date)&lt;br&gt;calendar_year, calendar_month, month_name&lt;br&gt;day_of_month, day_of_week" vertex="1">
+          <mxGeometry height="135" width="260" x="455" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="route" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=12;fillColor=#EEF4FA;strokeColor=#527A9F;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#24384D;" value="&lt;b&gt;dim_route&lt;/b&gt;&lt;hr&gt;PK route_key&lt;br&gt;route_id (source ID), route_name&lt;br&gt;origin_city, destination_city&lt;br&gt;planned_distance_km (km)&lt;br&gt;planned_transit_minutes (minutes)" vertex="1">
+          <mxGeometry height="190" width="320" x="35" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="driver" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=12;fillColor=#EEF4FA;strokeColor=#527A9F;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#24384D;" value="&lt;b&gt;dim_driver&lt;/b&gt;&lt;hr&gt;PK driver_key&lt;br&gt;driver_id (source ID), driver_name&lt;br&gt;home_depot, experience_years&lt;br&gt;&lt;br&gt;" vertex="1">
+          <mxGeometry height="160" width="320" x="35" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="vehicle" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=12;fillColor=#EEF4FA;strokeColor=#527A9F;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#24384D;" value="&lt;b&gt;dim_vehicle&lt;/b&gt;&lt;hr&gt;PK vehicle_key&lt;br&gt;vehicle_id (source ID), vehicle_label&lt;br&gt;vehicle_type, home_depot&lt;br&gt;&lt;br&gt;" vertex="1">
+          <mxGeometry height="190" width="320" x="815" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="customer" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=14;spacingRight=12;fillColor=#EEF4FA;strokeColor=#527A9F;strokeWidth=2;fontFamily=Arial;fontSize=13;fontColor=#24384D;" value="&lt;b&gt;dim_customer&lt;/b&gt;&lt;hr&gt;PK customer_key&lt;br&gt;customer_id (source ID), customer_name&lt;br&gt;customer_segment, city&lt;br&gt;&lt;br&gt;" vertex="1">
+          <mxGeometry height="160" width="320" x="815" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="fact" parent="1" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=14;fillColor=#FFF7EA;strokeColor=#C78320;strokeWidth=3;fontFamily=Arial;fontSize=13;fontColor=#24384D;" value="&lt;b&gt;fact_delivery&lt;/b&gt;&lt;hr&gt;&lt;b&gt;PK&lt;/b&gt; delivery_key&lt;br&gt;delivery_id (unique), source_record_id&lt;br&gt;&lt;b&gt;FKs&lt;/b&gt; date_key, route_key, driver_key,&lt;br&gt;vehicle_key, customer_key&lt;hr&gt;delivery_status&lt;br&gt;booking_timestamp, actual_pickup_timestamp&lt;br&gt;scheduled_arrival_timestamp&lt;br&gt;actual_arrival_timestamp&lt;hr&gt;is_eligible, is_on_time&lt;br&gt;arrival_variance_minutes (minutes)&lt;br&gt;late_minutes (minutes)&lt;br&gt;batch_id, source_file" vertex="1">
+          <mxGeometry height="445" width="380" x="395" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_date" edge="1" parent="1" source="date" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#637A92;strokeWidth=2;endArrow=classic;endFill=1;fontFamily=Arial;fontSize=11;fontColor=#52677F;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="fact" value="1 to many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_route" edge="1" parent="1" source="route" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#637A92;strokeWidth=2;endArrow=classic;endFill=1;fontFamily=Arial;fontSize=11;fontColor=#52677F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.33;" target="fact" value="1 to many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_driver" edge="1" parent="1" source="driver" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#637A92;strokeWidth=2;endArrow=classic;endFill=1;fontFamily=Arial;fontSize=11;fontColor=#52677F;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.82;" target="fact" value="1 to many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_vehicle" edge="1" parent="1" source="vehicle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#637A92;strokeWidth=2;endArrow=classic;endFill=1;fontFamily=Arial;fontSize=11;fontColor=#52677F;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.33;" target="fact" value="1 to many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge_customer" edge="1" parent="1" source="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#637A92;strokeWidth=2;endArrow=classic;endFill=1;fontFamily=Arial;fontSize=11;fontColor=#52677F;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=1;entryY=0.82;" target="fact" value="1 to many">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="footer" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=12;fontColor=#52677F;" value="Surrogate keys link the dimensions to each delivery; source IDs are kept for traceability." vertex="1">
+          <mxGeometry height="26" width="1100" x="35" y="765" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
